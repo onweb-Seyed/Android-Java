@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F3F5F8"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layoutDirection="rtl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="#14243A">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ServiceLab"
+                android:textColor="#E5BD70"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="آزمایشگاه سرویس‌های اندروید"
+                android:textColor="#FFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="پروژه آموزشی درس موبایل ۲ | Java"
+                android:textColor="#DCE4EF"
+                android:textSize="14sp"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="12dp"
+            android:background="#FFF4DD"
+            android:text="نکته: برای مشاهده گزارش اجرای سرویس‌ها، پنجره Logcat را در Android Studio باز کنید و عبارت ServiceLab را جست‌وجو کنید."
+            android:textColor="#654B1E"
+            android:textSize="13sp" />
+
+        <!-- Started service -->
+        <LinearLayout style="@style/SectionCard">
+            <TextView style="@style/SectionTitle" android:text="۱) سرویس شروع‌شده (Started Service)" />
+            <TextView style="@style/SectionDescription" android:text="یک کار کوتاه پنج‌مرحله‌ای را در Thread جداگانه انجام می‌دهد و پس از پایان، خودش متوقف می‌شود." />
+            <Button
+                android:id="@+id/btnStartStarted"
+                style="@style/ActionButton"
+                android:text="شروع Started Service" />
+            <Button
+                android:id="@+id/btnStopStarted"
+                style="@style/ActionButtonSecondary"
+                android:text="توقف Started Service" />
+            <TextView
+                android:id="@+id/txtStartedStatus"
+                style="@style/StatusText"
+                android:text="وضعیت: آماده" />
+        </LinearLayout>
+
+        <!-- Bound service -->
+        <LinearLayout style="@style/SectionCard">
+            <TextView style="@style/SectionTitle" android:text="۲) سرویس متصل (Local Bound Service)" />
+            <TextView style="@style/SectionDescription" android:text="Activity به سرویس متصل می‌شود و از طریق Binder مقدار شمارنده را مستقیماً می‌خواند." />
+            <Button
+                android:id="@+id/btnBindLocal"
+                style="@style/ActionButton"
+                android:text="اتصال به سرویس" />
+            <Button
+                android:id="@+id/btnReadLocal"
+                style="@style/ActionButton"
+                android:text="خواندن مقدار شمارنده" />
+            <Button
+                android:id="@+id/btnUnbindLocal"
+                style="@style/ActionButtonSecondary"
+                android:text="قطع اتصال" />
+            <TextView
+                android:id="@+id/txtLocalStatus"
+                style="@style/StatusText"
+                android:text="وضعیت: متصل نیست" />
+        </LinearLayout>
+
+        <!-- Foreground service -->
+        <LinearLayout style="@style/SectionCard">
+            <TextView style="@style/SectionTitle" android:text="۳) سرویس پیش‌زمینه (Foreground Service)" />
+            <TextView style="@style/SectionDescription" android:text="یک صدای نمونه را با اعلان دائمی پخش می‌کند. کنترل مکث، ادامه و توقف از داخل برنامه و اعلان امکان‌پذیر است." />
+            <Button
+                android:id="@+id/btnStartForeground"
+                style="@style/ActionButton"
+                android:text="شروع پخش و اعلان" />
+            <Button
+                android:id="@+id/btnPauseForeground"
+                style="@style/ActionButton"
+                android:text="مکث پخش" />
+            <Button
+                android:id="@+id/btnResumeForeground"
+                style="@style/ActionButton"
+                android:text="ادامه پخش" />
+            <Button
+                android:id="@+id/btnStopForeground"
+                style="@style/ActionButtonSecondary"
+                android:text="توقف سرویس پیش‌زمینه" />
+            <TextView
+                android:id="@+id/txtForegroundStatus"
+                style="@style/StatusText"
+                android:text="وضعیت: متوقف" />
+        </LinearLayout>
+
+        <!-- IntentService -->
+        <LinearLayout style="@style/SectionCard">
+            <TextView style="@style/SectionTitle" android:text="۴) IntentService (روش قدیمی)" />
+            <TextView style="@style/SectionDescription" android:text="درخواست‌ها را به‌ترتیب روی Thread کاری اجرا می‌کند. این کلاس از API 30 منسوخ شده و فقط برای شناخت کدهای قدیمی در پروژه آمده است." />
+            <Button
+                android:id="@+id/btnRunLegacy"
+                style="@style/ActionButton"
+                android:text="اجرای نمونه IntentService" />
+            <TextView
+                android:id="@+id/txtLegacyStatus"
+                style="@style/StatusText"
+                android:text="وضعیت: آماده" />
+        </LinearLayout>
+
+        <!-- Remote service -->
+        <LinearLayout style="@style/SectionCard">
+            <TextView style="@style/SectionTitle" android:text="۵) سرویس متصل راه‌دور (Remote Bound با Messenger)" />
+            <TextView style="@style/SectionDescription" android:text="سرویس در Process جداگانه اجرا می‌شود. Activity از طریق پیام Binder، درخواست وضعیت می‌فرستد و پاسخ دریافت می‌کند." />
+            <Button
+                android:id="@+id/btnBindRemote"
+                style="@style/ActionButton"
+                android:text="اتصال به سرویس راه‌دور" />
+            <Button
+                android:id="@+id/btnAskRemote"
+                style="@style/ActionButton"
+                android:text="درخواست وضعیت از Process دیگر" />
+            <Button
+                android:id="@+id/btnUnbindRemote"
+                style="@style/ActionButtonSecondary"
+                android:text="قطع اتصال راه‌دور" />
+            <TextView
+                android:id="@+id/txtRemoteStatus"
+                style="@style/StatusText"
+                android:text="وضعیت: متصل نیست" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="ServiceLab | Mobile Programming 2"
+            android:textColor="#718096"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
